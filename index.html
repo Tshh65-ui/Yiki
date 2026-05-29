@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TROOT MADE • Streetwear</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&family=Space+Grotesk:wght@500;700&display=swap');
+    
+    body { font-family: 'Inter', sans-serif; }
+    .title-font { font-family: 'Space Grotesk', sans-serif; }
+    
+    #intro {
+      height: 100vh;
+      background: linear-gradient(135deg, #0a0a0a, #111827);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .glow { 
+      animation: glow 3s infinite alternate; 
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 30px #22d3ee, 0 0 60px #a855f7; }
+      to { text-shadow: 0 0 60px #22d3ee, 0 0 100px #a855f7; }
+    }
+    
+    .product-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .product-card:hover {
+      transform: translateY(-12px) scale(1.03);
+      box-shadow: 0 25px 50px -12px rgb(34 211 238);
+    }
+    
+    .nav { backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="bg-black text-white">
+
+  <!-- Navigation -->
+  <nav class="nav fixed top-0 w-full z-50 bg-black/90 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <div class="text-3xl font-bold title-font tracking-tighter">TROOT MADE</div>
+      <div class="flex gap-8 text-sm font-medium">
+        <a href="#" class="hover:text-cyan-400 transition">SHOP</a>
+        <a href="#" class="hover:text-cyan-400 transition">DROPS</a>
+        <a href="#" class="hover:text-cyan-400 transition">LOOKBOOK</a>
+        <a href="#" class="hover:text-cyan-400 transition">ABOUT</a>
+      </div>
+      <div class="flex items-center gap-6">
+        <i class="fa-solid fa-magnifying-glass text-xl cursor-pointer"></i>
+        <i onclick="toggleCart()" class="fa-solid fa-bag-shopping text-xl cursor-pointer relative">
+          <span id="cart-count" class="absolute -top-1 -right-1 bg-cyan-500 text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cinematic Animated Intro -->
+  <section id="intro" class="relative">
+    <div class="absolute inset-0 bg-[radial-gradient(at_center,#67e8f920_0%,transparent_70%)]"></div>
+    <div class="text-center z-10">
+      <h1 class="text-8xl md:text-9xl font-black title-font tracking-[-6px] glow">TROOT MADE</h1>
+      <p class="text-2xl mt-4 text-cyan-300">ROOTED IN CULTURE • MADE FOR THE STREETS</p>
+      <button onclick="startStore()" 
+              class="mt-12 px-16 py-6 bg-white text-black font-bold text-lg rounded-2xl hover:bg-cyan-400 hover:text-white transition-all">
+        ENTER THE EXPERIENCE
+      </button>
+      <p class="mt-8 text-sm opacity-60">Someone bring the popcorn 🍿</p>
+    </div>
+    <!-- Background visual -->
+    <div class="absolute inset-0 bg-[url('https://picsum.photos/id/1015/2000/1200')] opacity-30 mix-blend-overlay"></div>
+  </section>
+
+  <!-- Main Store Content -->
+  <div id="main-store" class="hidden">
+
+    <!-- Hero -->
+    <section class="pt-24 pb-20 text-center bg-gradient-to-b from-zinc-950 to-black">
+      <h2 class="text-6xl font-bold title-font">New Roots. New Energy.</h2>
+      <p class="mt-4 text-xl max-w-lg mx-auto">Premium streetwear rooted in culture and built for those who move different.</p>
+    </section>
+
+    <!-- Products -->
+    <section class="max-w-7xl mx-auto px-6 py-16">
+      <h3 class="text-3xl font-semibold mb-10">Latest Drops</h3>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="product-grid">
+        <!-- Products added by JS -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Cart Sidebar -->
+  <div id="cart-sidebar" class="fixed top-0 right-[-420px] w-[420px] h-full bg-zinc-950 border-l border-white/10 transition-all duration-500 shadow-2xl z-50">
+    <div class="p-6">
+      <div class="flex justify-between items-center mb-8">
+        <h3 class="text-2xl font-bold">Your Cart</h3>
+        <i onclick="toggleCart()" class="fa-solid fa-xmark text-2xl cursor-pointer"></i>
+      </div>
+      <div id="cart-items" class="space-y-6"></div>
+      <div class="mt-12 pt-8 border-t border-white/10">
+        <div class="flex justify-between text-xl">
+          <span>Total</span>
+          <span id="cart-total">R0</span>
+        </div>
+        <button class="w-full mt-6 py-6 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-2xl font-bold text-lg">CHECKOUT • SECURE</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let cart = [];
+
+    const products = [
+      { id:1, name:"Signature Oversized Hoodie", price:1399, img:"https://picsum.photos/id/201/600/700" },
+      { id:2, name:"Rooted Cargo Pants", price:949, img:"https://picsum.photos/id/237/600/700" },
+      { id:3, name:"Neon Reflective Jacket", price:1699, img:"https://picsum.photos/id/180/600/700" },
+      { id:4, name:"Heavyweight Cultural Tee", price:649, img:"https://picsum.photos/id/251/600/700" },
+    ];
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      grid.innerHTML = '';
+      products.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product-card bg-zinc-900 rounded-3xl overflow-hidden group';
+        card.innerHTML = `
+          <img src="${product.img}" class="w-full h-96 object-cover group-hover:scale-105 transition">
+          <div class="p-6">
+            <h4 class="font-semibold text-lg">${product.name}</h4>
+            <p class="text-cyan-400">R${product.price}</p>
+            <button onclick="addToCart(${product.id})" 
+                    class="mt-6 w-full py-4 bg-white text-black font-bold rounded-2xl hover:bg-cyan-500 hover:text-white transition">
+              ADD TO CART
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      document.getElementById('cart-count').textContent = cart.length;
+      alert(`${product.name} added to cart!`);
+    }
+
+    function toggleCart() {
+      const sidebar = document.getElementById('cart-sidebar');
+      if (sidebar.style.right === '0px') {
+        sidebar.style.right = '-420px';
+      } else {
+        renderCart();
+        sidebar.style.right = '0px';
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      container.innerHTML = '';
+      let total = 0;
+      
+      cart.forEach((item, index) => {
+        total += item.price;
+        const div = document.createElement('div');
+        div.className = 'flex gap-4';
+        div.innerHTML = `
+          <img src="${item.img}" class="w-20 h-20 object-cover rounded-2xl">
+          <div class="flex-1">
+            <p class="font-medium">${item.name}</p>
+            <p class="text-cyan-400">R${item.price}</p>
+          </div>
+          <button onclick="removeFromCart(${index})" class="text-red-500">×</button>
+        `;
+        container.appendChild(div);
+      });
+      
+      document.getElementById('cart-total').textContent = `R${total}`;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      document.getElementById('cart-count').textContent = cart.length;
+      renderCart();
+    }
+
+    function startStore() {
+      document.getElementById('intro').style.display = 'none';
+      document.getElementById('main-store').classList.remove('hidden');
+      renderProducts();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === "Escape") {
+        const sidebar = document.getElementById('cart-sidebar');
+        if (sidebar.style.right === '0px') toggleCart();
+      }
+    });
+  </script>
+</body>
+</html>
